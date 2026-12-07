@@ -1,5 +1,5 @@
 group 'com.flyerssoft.rooted_detector'
-version '0.1.0'
+version '0.1.1'
 
 // Captured here so the vendored-AAR repo resolves against THIS plugin's
 // directory, not whichever project applies the repositories block.
@@ -40,5 +40,5 @@ android {
 dependencies {
     // Prebuilt, obfuscated detection SDK. Pulls its own Play Integrity
     // transitive dependency from the vendored POM.
-    implementation 'com.flyerssoft:rooted-detector-android:0.1.0'
+    implementation 'com.flyerssoft:rooted-detector-android:0.1.1'
 }

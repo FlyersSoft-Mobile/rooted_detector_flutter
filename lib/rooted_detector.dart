@@ -241,10 +241,15 @@ class RootedDetector {
   /// iOS: `true` if any local jailbreak signal fired.
   static Future<bool> isDeviceJailbroken() async => (await getJailbreakCheckReport()).isJailbroken;
 
-  /// Combined verdict, decided entirely by the native SDK. On Android it
-  /// additionally verifies a Play Integrity token with [backendUrl] /
-  /// [projectNumber]; on iOS those are ignored and the jailbreak verdict is
-  /// returned. Fail-open on the server step.
+  /// Combined verdict, decided entirely by the native SDK. On Android, when
+  /// both [backendUrl] and [projectNumber] are passed, it always runs the Play
+  /// Integrity check with that backend (also on a device already found rooted)
+  /// and returns `true` if the device is rooted or the backend said REJECT.
+  /// [backendUrl] may be `https://` or, for development, `http://` (the app
+  /// must allow cleartext traffic). In debuggable builds the backend's
+  /// response is printed to Logcat (tag `RootedDetector`). On iOS the values
+  /// are ignored and the jailbreak verdict is returned. Fail-open on the
+  /// server step.
   ///
   /// Throws [RootedDetectorLicenseException] without a valid license.
   static Future<bool> isDeviceCompromised({String? backendUrl, String? projectNumber}) async {
