@@ -533,14 +533,14 @@ login, payments, account changes — on top of the local checks.
 ```
  App (this SDK)                       Google Play          Your backend                 Google API
  ──────────────                       ───────────          ────────────                 ──────────
- 1. local root checks ── rooted? ──▶ return true (stop)
+ 1. local root checks (result kept; the server check still runs)
  2. payload = "<nonce>:<time ms>"
     requestHash = SHA-256(payload)
  3. request Integrity token ───────▶ signed token
  4. POST {backendUrl}/v1/device-integrity/verify ─────▶ 5. decode token ──────────▶ decodeIntegrityToken
-    { integrity_token, request_payload }                 6. validate (your rules)  ◀── verdict JSON
- 8. "REJECT" ──▶ true (compromised) ◀── 7. { "decision": "ALLOW" | "REJECT" }
-    "ALLOW"  ──▶ false
+    { integrity_token, request_payload, package_name }   6. validate (your rules)  ◀── verdict JSON
+ 8. rooted or "REJECT" ──▶ true (compromised) ◀── 7. { "decision": "ALLOW" | "REJECT" }
+    not rooted and "ALLOW" ──▶ false
 ```
 
 The SDK (front end) already does steps 1–4 and 8: nonce generation, request-hash
@@ -552,23 +552,24 @@ number, and the backend that does steps 5–7.
 
 ```dart
 final compromised = await RootedDetector.isDeviceCompromised(
-  backendUrl: 'https://api.yourcompany.com',   // your verification backend (https only)
+  backendUrl: 'https://api.yourcompany.com',   // your verification backend (https, or http in development)
   projectNumber: '123456789012',               // Google Cloud project NUMBER (not the ID)
 );
 ```
 
 | Parameter | What to pass |
 |---|---|
-| `backendUrl` | Base URL of your backend. **Must be `https://`**. The SDK appends `v1/device-integrity/verify` (a trailing `/` is optional). |
+| `backendUrl` | Base URL of your backend: `https://`, or `http://` for a development backend (your app must then allow cleartext traffic, e.g. `android:usesCleartextTraffic="true"` in a debug-only manifest). The SDK appends `v1/device-integrity/verify` (a trailing `/` is optional). |
 | `projectNumber` | The **numeric** project number of the Google Cloud project linked to your app in Play Console (Cloud Console → project dashboard → *Project number*). |
 
 Behaviour:
 
 - Needs a valid license (like every check) and must be called after `initialize`.
-- If the local checks already find root, it returns `true` without contacting Google or your backend.
+- When both `backendUrl` and `projectNumber` are passed, the Play Integrity check **always runs**, also on a device the local checks already found rooted, so your backend sees every check. The result is `true` if the device is rooted **or** your backend returned `"REJECT"`.
 - Without `backendUrl` / `projectNumber`, only the local checks run.
+- In debuggable builds the SDK prints the backend's response to Logcat (tag `RootedDetector`, visible in `flutter run`), plus why the step could not run if it fails. Release builds log nothing.
 - **Fail-open:** if the Play / backend step can't complete (offline, Google Play services missing or outdated, backend down or returns a non-2xx status, timeout), the result falls back to the local verdict, so a network problem never locks out a legitimate user. Only an explicit `"REJECT"` from your backend makes it `true`.
-- A non-`https` `backendUrl` is never contacted; the call returns `false` (local verdict only, since local checks passed).
+- A `backendUrl` that is not `http://` or `https://` is never contacted; the result follows the fail-open rule.
 - It can take a few seconds (token up to 20 s, backend up to 15 s); show a progress indicator and don't call it on every screen.
 
 ### One-off setup (Google Play Console + Google Cloud)
@@ -592,9 +593,14 @@ Content-Type: application/json
 
 {
   "integrity_token": "<token from Google Play>",
-  "request_payload": "5f0c…e1a9:1764759600000"
+  "request_payload": "5f0c…e1a9:1764759600000",
+  "package_name": "com.yourcompany.app"
 }
 ```
+
+`package_name` is the app's applicationId (including any flavor suffix), so one
+backend can serve several flavors; decode the token for that package only if
+your backend allows it.
 
 `request_payload` is `<32 hex chars random nonce>:<device time in ms>`.
 

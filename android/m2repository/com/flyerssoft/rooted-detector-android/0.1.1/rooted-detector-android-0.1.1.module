@@ -3,7 +3,7 @@
   "component": {
     "group": "com.flyerssoft",
     "module": "rooted-detector-android",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "attributes": {
       "org.gradle.status": "release"
     }
@@ -33,13 +33,13 @@
       ],
       "files": [
         {
-          "name": "rooted-detector-android-0.1.0.aar",
-          "url": "rooted-detector-android-0.1.0.aar",
-          "size": 51057,
-          "sha512": "9310a7cb11f6b33cfcdeae29795e7b1437efe229ba559ba023cfb217b503b7d770d204213475be5bbdb85ed60267211a594978b7145df5e3b43cfd4b5a674503",
-          "sha256": "ea14ba8c11bfb2eac5da9f6cbb2229cf1f8cab6f7623b35e6eadfb0736910839",
-          "sha1": "8aaf9e19bc50394818507f6aecb302ebefbabe10",
-          "md5": "5b39360f008a989b3d20ce408e8fa648"
+          "name": "rooted-detector-android-0.1.1.aar",
+          "url": "rooted-detector-android-0.1.1.aar",
+          "size": 52075,
+          "sha512": "35f1c774c6e34287796bc1411daddf807072f9147b710b07706a372b440da76d3ada417b7e2495be6b11c0b92f56b6c78e095d43ddb0c597f2586a43f06c60a0",
+          "sha256": "ac9d7f4114a72db21a8efe5f0a3d9b9fd748c845ca3e8b6ac3c0f58e175c5502",
+          "sha1": "d0223a47bd82aa8d477964babd9be34a6db6392c",
+          "md5": "510ce5136eca85ed89b6094f85207385"
         }
       ]
     },
@@ -69,13 +69,13 @@
       ],
       "files": [
         {
-          "name": "rooted-detector-android-0.1.0.aar",
-          "url": "rooted-detector-android-0.1.0.aar",
-          "size": 51057,
-          "sha512": "9310a7cb11f6b33cfcdeae29795e7b1437efe229ba559ba023cfb217b503b7d770d204213475be5bbdb85ed60267211a594978b7145df5e3b43cfd4b5a674503",
-          "sha256": "ea14ba8c11bfb2eac5da9f6cbb2229cf1f8cab6f7623b35e6eadfb0736910839",
-          "sha1": "8aaf9e19bc50394818507f6aecb302ebefbabe10",
-          "md5": "5b39360f008a989b3d20ce408e8fa648"
+          "name": "rooted-detector-android-0.1.1.aar",
+          "url": "rooted-detector-android-0.1.1.aar",
+          "size": 52075,
+          "sha512": "35f1c774c6e34287796bc1411daddf807072f9147b710b07706a372b440da76d3ada417b7e2495be6b11c0b92f56b6c78e095d43ddb0c597f2586a43f06c60a0",
+          "sha256": "ac9d7f4114a72db21a8efe5f0a3d9b9fd748c845ca3e8b6ac3c0f58e175c5502",
+          "sha1": "d0223a47bd82aa8d477964babd9be34a6db6392c",
+          "md5": "510ce5136eca85ed89b6094f85207385"
         }
       ]
     }

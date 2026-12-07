@@ -1,3 +1,12 @@
+## 0.1.1
+
+### Play Integrity (Android)
+- `isDeviceCompromised(backendUrl:, projectNumber:)` now always runs the Play Integrity check when both values are passed, also on a device the local checks already found rooted, so the backend sees every check. The result is still `true` if the device is rooted or the backend returned `REJECT`.
+- `backendUrl` may now be `http://` for development backends (the app must allow cleartext traffic); `https://` is still recommended.
+- The verify request now also sends `package_name` (the app's applicationId, with flavor suffix).
+- In debuggable builds the backend's response is printed to Logcat (tag `RootedDetector`).
+- Android SDK: `rooted-detector-android` 0.1.1.
+
 ## 0.1.0
 
 First release of `rooted_detector`: root (Android) and jailbreak (iOS) detection for Flutter apps, as a thin Dart bridge over prebuilt, obfuscated native SDKs.
